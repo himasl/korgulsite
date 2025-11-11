@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Business Website One-Pager</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f8fafc;
+        --primary: #005b99;
+        --primary-light: rgba(0, 91, 153, 0.12);
+        --secondary: #00a8cc;
+        --text: #1e293b;
+        --muted: #64748b;
+        --card: #ffffff;
+        --accent: #ffd166;
+        --shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+        font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      header {
+        padding: 80px 20px 100px;
+        background: linear-gradient(135deg, #0f172a, #1e293b);
+        color: #fff;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      header::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at top right, rgba(0, 168, 204, 0.28), transparent 55%),
+          radial-gradient(circle at bottom left, rgba(255, 209, 102, 0.18), transparent 45%);
+        pointer-events: none;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 24px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14);
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 22px;
+      }
+
+      .badge span {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+
+      h1 {
+        font-size: clamp(36px, 5vw, 58px);
+        margin: 0 0 14px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+
+      header p {
+        max-width: 650px;
+        margin: 0 auto 36px;
+        font-size: 18px;
+        color: rgba(255, 255, 255, 0.78);
+      }
+
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 24px;
+        border-radius: 16px;
+        background: #fff;
+        color: var(--primary);
+        font-weight: 600;
+        text-decoration: none;
+        box-shadow: 0 15px 35px rgba(15, 23, 42, 0.18);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+
+      .cta:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 25px 45px rgba(15, 23, 42, 0.22);
+      }
+
+      main section {
+        padding: 80px 0;
+      }
+
+      section:nth-child(odd) {
+        background: var(--card);
+      }
+
+      .section-title {
+        text-transform: uppercase;
+        font-size: 14px;
+        letter-spacing: 0.2em;
+        color: var(--secondary);
+        margin-bottom: 12px;
+      }
+
+      h2 {
+        margin: 0 0 20px;
+        font-size: clamp(28px, 4vw, 40px);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 28px;
+      }
+
+      .card {
+        background: var(--card);
+        border-radius: 24px;
+        padding: 28px;
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: -30% 50%;
+        transform: translateX(-50%);
+        width: 120%;
+        height: 120%;
+        background: radial-gradient(circle, rgba(0, 168, 204, 0.08), transparent 65%);
+        z-index: 0;
+      }
+
+      .card h3 {
+        margin: 0 0 12px;
+        font-size: 22px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .card p {
+        color: var(--muted);
+        font-size: 16px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .pill-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      .pill {
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: var(--primary-light);
+        color: var(--primary);
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .two-column {
+        display: grid;
+        gap: 40px;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        align-items: center;
+      }
+
+      .highlight {
+        border-left: 4px solid var(--secondary);
+        padding-left: 16px;
+        color: var(--muted);
+      }
+
+      .step-list {
+        display: grid;
+        gap: 16px;
+      }
+
+      .step {
+        background: var(--card);
+        border-radius: 18px;
+        padding: 24px;
+        box-shadow: var(--shadow);
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 20px;
+        align-items: start;
+      }
+
+      .step-number {
+        width: 48px;
+        height: 48px;
+        border-radius: 16px;
+        background: var(--secondary);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        font-size: 20px;
+      }
+
+      footer {
+        text-align: center;
+        padding: 60px 24px 80px;
+        background: #0f172a;
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      footer strong {
+        color: #fff;
+      }
+
+      @media (max-width: 720px) {
+        header {
+          padding: 60px 18px 80px;
+        }
+
+        .step {
+          grid-template-columns: 1fr;
+        }
+
+        .step-number {
+          width: 42px;
+          height: 42px;
+          font-size: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="badge"><span></span>Lesson Spotlight</div>
+        <h1>What Makes a Business Website Effective?</h1>
+        <p>
+          A business website is a digital storefront that builds trust, educates customers, and
+          converts interest into action. Explore its core purpose, signature characteristics, and
+          essential content blocks for your English lesson.
+        </p>
+        <a class="cta" href="#structure">Explore the Blueprint</a>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <div class="container two-column">
+          <div>
+            <div class="section-title">Definition</div>
+            <h2>What Is a Business Website?</h2>
+            <p>
+              A business website is the primary online presence of a company or professional
+              brand. It showcases the value proposition, builds credibility, and guides visitors
+              toward meaningful interactions such as booking a consultation, purchasing a product,
+              or requesting a quote.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Lesson Talking Points</h3>
+            <p class="highlight">
+              Use these key phrases during your lesson to reinforce vocabulary and business
+              communication skills.
+            </p>
+            <div class="pill-list">
+              <span class="pill">Brand reputation</span>
+              <span class="pill">Customer journey</span>
+              <span class="pill">Value proposition</span>
+              <span class="pill">Lead generation</span>
+              <span class="pill">Call-to-action</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="section-title">Signature Traits</div>
+          <h2>What Makes It Stand Out?</h2>
+          <div class="grid">
+            <article class="card">
+              <h3>Clear Messaging</h3>
+              <p>
+                Communicates who the company serves, what problem it solves, and why it matters in
+                straightforward, persuasive language.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Trust Signals</h3>
+              <p>
+                Integrates testimonials, case studies, certifications, and recognizable clients to
+                establish credibility and reduce hesitation.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Visual Identity</h3>
+              <p>
+                Delivers a consistent brand experience through colors, typography, photography, and
+                iconography aligned with company values.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Strategic Conversion</h3>
+              <p>
+                Guides visitors toward specific actions with compelling calls-to-action, intuitive
+                navigation, and streamlined forms.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="structure">
+        <div class="container two-column">
+          <div>
+            <div class="section-title">Essential Blocks</div>
+            <h2>Blueprint of a Business Website</h2>
+            <p>
+              Teach students how each section contributes to visitor engagement and business
+              outcomes. Encourage them to practice describing the structure aloud.
+            </p>
+          </div>
+          <div class="step-list">
+            <div class="step">
+              <div class="step-number">01</div>
+              <div>
+                <h3>Hero Section</h3>
+                <p>
+                  Headlines the value proposition with a concise promise, supporting tagline, and a
+                  visible call-to-action button.
+                </p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-number">02</div>
+              <div>
+                <h3>About or Story</h3>
+                <p>
+                  Provides context about the company mission, brand personality, and the people
+                  behind the product or service.
+                </p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-number">03</div>
+              <div>
+                <h3>Offer & Services</h3>
+                <p>
+                  Breaks down core services, pricing tiers, or product categories using clear
+                  benefits and supporting visuals.
+                </p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-number">04</div>
+              <div>
+                <h3>Social Proof</h3>
+                <p>
+                  Uses client stories, reviews, metrics, and media mentions to build trust and
+                  demonstrate results.
+                </p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-number">05</div>
+              <div>
+                <h3>Contact & Conversion</h3>
+                <p>
+                  Offers multiple ways to get in touch, from contact forms and phone numbers to
+                  booking links and live chat.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="container">
+          <div class="section-title">Lesson Activity</div>
+          <h2>Interactive Exercise Ideas</h2>
+          <div class="grid">
+            <div class="card">
+              <h3>Vocabulary Match</h3>
+              <p>
+                Ask learners to pair business website terms with their definitions to deepen
+                understanding.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Pitch Rewrite</h3>
+              <p>
+                Students rewrite a weak homepage headline into a compelling value statement.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Role-Play Dialogue</h3>
+              <p>
+                Simulate a conversation between a client and a web strategist to practice persuasive
+                language.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Structure Mapping</h3>
+              <p>
+                Groups analyze an existing business website and identify each block's purpose.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <strong>Lesson Tip:</strong> Encourage learners to present a mini business website concept in
+      English, highlighting the key blocks and vocabulary from this page.
+    </footer>
+  </body>
+</html>
+
